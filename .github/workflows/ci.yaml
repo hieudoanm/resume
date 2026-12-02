@@ -171,6 +171,9 @@ jobs:
       - name: Lint landing
         run: pnpm --filter @resume/landing run lint
 
+      - name: Test landing
+        run: pnpm --filter @resume/landing run test
+
       - name: Build landing (Next.js static export)
         run: pnpm --filter @resume/landing run build
 

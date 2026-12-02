@@ -95,6 +95,10 @@ fn handle_message(raw: &[u8], out: &mut impl Write) -> Result<()> {
     Ok(())
 }
 
+// `tools/call` is a stub: `tools/list` advertises resume_init, resume_pdf and
+// resume_templates, but every call returns a placeholder "ok" result. This
+// matches the Go implementation the server was ported from.
+// TODO: dispatch on `name` and implement the advertised tools.
 fn handle_tool(id: Option<Value>, name: &str, out: &mut impl Write) -> Result<()> {
     let _ = name;
     let result = json!({
