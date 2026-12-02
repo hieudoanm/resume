@@ -6,7 +6,7 @@
 
 ## Contact
 
-- **Email:** hieumdoan@gmail.com
+- **Email:** hieu.doan.professional@gmail.com
 - **Phone:** +44 745 969 7476
 - **Address:** Birmingham, United Kingdom
 
