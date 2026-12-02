@@ -3,6 +3,16 @@
 Core resume logic shared by the CLI and the WASM build used by `packages/landing`.
 See the root [`AGENTS.md`](../../AGENTS.md).
 
+## Commands
+
+```bash
+cargo build -p resume-core
+cargo test -p resume-core
+make -C crates/resume-core build-wasm   # -> pkg/ (gitignored)
+```
+
+## Conventions
+
 - `src/types.rs` — `ResumeData` and all section structs; serde `camelCase` matches
   both the YAML/JSON schema and the template field names.
 - `src/load.rs` — `parse_resume_yaml` / `parse_resume_json` / `to_json` / `to_yaml` and
@@ -29,3 +39,8 @@ See the root [`AGENTS.md`](../../AGENTS.md).
   it before the landing build. Do not hand-edit it.
 - Build wasm: `make build-wasm` or `pnpm --filter @resume/core run build:wasm`
   (needs the `wasm32-unknown-unknown` Rust target).
+
+## Validation
+
+`cargo test -p resume-core` clean; wasm exports verified via
+`pnpm --filter @resume/core run build:wasm`.

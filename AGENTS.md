@@ -1,8 +1,8 @@
-# Resume
+# AGENTS.md — resume
 
 Rust port of the Go resume CLI (`hieudoanm.github.io/packages/app/headless/cv/languages/go`).
 
-## Layout
+## Structure
 
 - `crates/resume-core` — pure resume logic, `wasm32-unknown-unknown` compatible.
   Types (`types.rs`), YAML/JSON parsing + default resume (`load.rs`), Markdown
@@ -44,9 +44,14 @@ commitlint (Conventional Commits — see `commitlint.config.mjs`).
 CI: `.github/workflows/ci.yaml` — Rust quality gate, release binaries on
 master, landing build + GitHub Pages deploy.
 
-## Notes
+## Conventions
 
 - `resume-core` templates are generated; do not edit `templates/` by hand —
   edit the Go sources and re-run `scripts/convert_templates.py`.
 - Template rendering is verified byte-identical to the Go implementation.
 - `wkhtmltopdf` must be installed for `pdf`/`serve` PDF generation.
+
+## Validation
+
+`cargo fmt --all -- --check` + `cargo clippy --workspace --all-targets --
+-D warnings` + `cargo test --workspace`; landing `pnpm lint`/`typecheck`/`build`.

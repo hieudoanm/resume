@@ -61,6 +61,11 @@ pnpm run typecheck
 - Arrow functions only, explicit types on exports, files ≤ ~200 lines,
   functions ≤ ~30 lines.
 
+## Validation
+
+`pnpm run lint` + `pnpm run typecheck` + `pnpm run build` (static export must
+produce `out/`).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

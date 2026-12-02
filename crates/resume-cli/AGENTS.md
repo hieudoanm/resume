@@ -3,6 +3,15 @@
 Thin `resume` binary over `resume-core`. See the root
 [`AGENTS.md`](../../AGENTS.md).
 
+## Commands
+
+```bash
+cargo run -p resume-cli -- --help
+cargo test --workspace
+```
+
+## Conventions
+
 - `src/main.rs` — clap derive CLI. Subcommands: `init`, `md`, `pdf`,
   `validate`, `serve`, `mcp`. Runtime errors print `resume: <err>` to stderr
   and exit 1; clap owns usage errors (exit 2) and help/version.
@@ -31,3 +40,7 @@ Thin `resume` binary over `resume-core`. See the root
   in `resume-core`. CLI-only deps (axum, tokio, tempfile) must not leak into
   core — core stays `wasm32-unknown-unknown` clean.
 - `cargo run -p resume-cli -- --help`; `cargo test --workspace`.
+
+## Validation
+
+`cargo test --workspace` clean; `resume --help` lists all subcommands.
