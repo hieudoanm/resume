@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'resume-theme';
-export const LIGHT_THEME = 'resume';
+export const LIGHT_THEME = 'resume-light';
 export const DARK_THEME = 'resume-dark';
 
 const toggleTheme = () => {
