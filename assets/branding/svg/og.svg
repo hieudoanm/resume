@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <rect width="1200" height="630" fill="#f8fafc"/>
   <g transform="translate(80 195) scale(0.2857)">
-  <rect width="420" height="420" fill="#0f766e" rx="72"/>
-  <g transform="translate(84.00 98.00) scale(0.4375)" fill="#ffffff">
+  <rect width="420" height="420" fill="#75C99A" rx="72"/>
+  <g transform="translate(84.00 98.00) scale(0.4375)" fill="#E6E8ED">
     <path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm80 256l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16L80 384c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zm256-32l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/>
   </g>
 </g>
@@ -10,5 +10,5 @@
   <text x="242" y="335" font-family="Inter, Helvetica, Arial, sans-serif" font-size="32" fill="#4b5563">YAML resumes rendered to HTML and PDF.</text>
   <rect x="80" y="410" width="1040" height="2" fill="#e5e7eb"/>
   <text x="82" y="470" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#6b7280">rust · yaml · cli</text>
-  <text x="82" y="520" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#0f766e">hieudoanm.github.io/resume/</text>
+  <text x="82" y="520" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#75C99A">hieudoanm.github.io/resume/</text>
 </svg>
