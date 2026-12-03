@@ -35,7 +35,7 @@ const TK: Record<TokKind, string> = {
   str: 'text-green-300',
   key: 'text-violet-300',
   url: 'text-cyan-300',
-  dim: 'text-slate-400',
+  dim: 'text-base-content/50',
   ok: 'text-gray-200',
   err: 'text-red-400'
 };
@@ -207,13 +207,13 @@ const Home: NextPage = () => (
       />
 
       {/* templates */}
-      <section id="templates" className="bg-gray-50 py-20">
+      <section id="templates" className="bg-base-200 py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="m-0 text-3xl leading-tight tracking-normal text-balance">
               Eight families. Sixty-four looks.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="mt-3 text-lg text-base-content/60">
               Pick a family, then a light or dark variant —{' '}
               <code className="text-primary font-mono text-sm">
                 --template family/variant
@@ -237,7 +237,7 @@ const Home: NextPage = () => (
               </div>
             ))}
           </div>
-          <p className="mt-4 text-center text-sm text-gray-500">
+          <p className="mt-4 text-center text-sm text-base-content/60">
             The full template list lives in{' '}
             <Link href="/docs/guides/templates/" className="text-primary">
               Templates
@@ -254,7 +254,7 @@ const Home: NextPage = () => (
             <h2 className="m-0 text-3xl leading-tight tracking-normal text-balance">
               From install script to PDF in four commands.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="mt-3 text-lg text-base-content/60">
               Prebuilt binaries on the{' '}
               <Link
                 href={`${GITHUB}/releases`}
@@ -331,7 +331,7 @@ const Home: NextPage = () => (
               ]}
             />
           </div>
-          <p className="mt-8 text-center text-sm text-gray-500">
+          <p className="mt-8 text-center text-sm text-base-content/60">
             Full docs at{' '}
             <Link href="/docs/" className="text-primary">
               /docs

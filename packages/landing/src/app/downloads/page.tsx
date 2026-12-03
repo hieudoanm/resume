@@ -143,11 +143,11 @@ const Downloads: FC = () => (
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Download resume
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="mt-3 text-lg text-base-content/60">
             Write, render, validate, and serve your resume from Markdown or YAML
             — one Rust binary.
           </p>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="mt-3 text-lg text-base-content/60">
             Assets are in the{' '}
             <a href={RELEASE_PAGE} className="text-primary">
               latest release

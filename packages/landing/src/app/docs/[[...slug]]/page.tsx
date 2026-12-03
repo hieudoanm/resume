@@ -51,14 +51,14 @@ const DocsPage = async ({ params }: DocsPageProps): Promise<JSX.Element> => {
         <aside>
           <Link
             href="/docs/"
-            className="text-sm font-bold text-gray-900 no-underline"
+            className="text-sm font-bold text-base-content no-underline"
           >
             Documentation
           </Link>
           {overview && (
             <Link
               href="/docs/"
-              className={`mt-2 block rounded-lg px-3 py-1.5 text-sm no-underline ${doc.slug === '' ? 'bg-primary/10 text-primary font-semibold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'}`}
+              className={`mt-2 block rounded-lg px-3 py-1.5 text-sm no-underline ${doc.slug === '' ? 'bg-primary/10 text-primary font-semibold' : 'text-base-content/60 hover:bg-base-200 hover:text-base-content'}`}
             >
               {overview.title}
             </Link>
@@ -68,14 +68,14 @@ const DocsPage = async ({ params }: DocsPageProps): Promise<JSX.Element> => {
             if (items.length === 0) return null;
             return (
               <div key={s.id}>
-                <div className="mt-5 mb-1.5 text-xs font-semibold tracking-wider text-gray-400 uppercase">
+                <div className="mt-5 mb-1.5 text-xs font-semibold tracking-wider text-base-content/50 uppercase">
                   {s.label}
                 </div>
                 {items.map((p) => (
                   <Link
                     key={p.slug}
                     href={`/docs/${p.slug}/`}
-                    className={`block rounded-lg px-3 py-1.5 text-sm no-underline ${p.slug === doc.slug ? 'bg-primary/10 text-primary font-semibold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'}`}
+                    className={`block rounded-lg px-3 py-1.5 text-sm no-underline ${p.slug === doc.slug ? 'bg-primary/10 text-primary font-semibold' : 'text-base-content/60 hover:bg-base-200 hover:text-base-content'}`}
                   >
                     {p.title}
                   </Link>
@@ -92,7 +92,7 @@ const DocsPage = async ({ params }: DocsPageProps): Promise<JSX.Element> => {
                 aria-label="On this page"
                 className="self-start lg:sticky lg:top-0 lg:order-2 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto"
               >
-                <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
+                <p className="text-xs font-semibold tracking-wider text-base-content/50 uppercase">
                   On this page
                 </p>
                 <ul className="border-base-content/10 mt-2 space-y-1">
