@@ -54,7 +54,7 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/resume` in production builds; `next/link`
   and metadata get it automatically, raw `<img src>` paths must include it
   (see the `LOGO` constant in `layout.tsx`).
-- Theme is light-only via `data-theme="resume"` on `<html>`.
+- Themes are `resume-light`/`resume-dark` (dark default) via `data-theme` on `<html>`;.
 - The editor state lives in `localStorage` under `resume-data` as YAML; the
   `ResumeData` TypeScript types must stay in sync with
   `crates/resume-core/src/types.rs` (serde `camelCase`).
