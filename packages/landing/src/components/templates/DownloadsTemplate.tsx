@@ -93,7 +93,7 @@ const mergePlatforms = (cells: DownloadCell[]): DownloadCell[] => {
             const src = group.find((c) => c.assets.includes(a));
             return { ...a, label: `${variantOf(src?.name ?? '')} ${a.label}` };
           })
-        : flat,
+        : flat
     };
   });
 };
@@ -121,7 +121,8 @@ const AssetDropdown: FC<{ assets: DownloadAsset[] }> = ({ assets }) => (
         <li key={a.href}>
           <a
             href={a.href}
-            className="text-base-content hover:bg-base-200 flex items-center gap-2 px-4 py-2.5 text-sm">
+            className="text-base-content hover:bg-base-200 flex items-center gap-2 px-4 py-2.5 text-sm"
+          >
             <PiDownloadSimple className="h-3.5 w-3.5" />
             {a.label}
           </a>
@@ -133,7 +134,7 @@ const AssetDropdown: FC<{ assets: DownloadAsset[] }> = ({ assets }) => (
 
 const CellCard: FC<{ cell: DownloadCell; dropdown: boolean }> = ({
   cell: c,
-  dropdown,
+  dropdown
 }) => (
   <div className="card border-base-300 bg-base-100 border p-6">
     <div className="bg-primary/10 text-primary mb-3.5 flex h-11 w-11 items-center justify-center rounded-lg">
@@ -153,9 +154,7 @@ const CellCard: FC<{ cell: DownloadCell; dropdown: boolean }> = ({
         <AssetButtons assets={c.assets} />
       )}
       {c.guide && (
-        <Link
-          href={c.guide}
-          className="text-primary mt-3 inline-block text-xs">
+        <Link href={c.guide} className="text-primary mt-3 inline-block text-xs">
           How to install →
         </Link>
       )}
@@ -179,7 +178,8 @@ const SectionView: FC<{ section: DownloadSection }> = ({ section }) => {
         </h2>
       )}
       <div
-        className={`grid grid-cols-1 gap-6 ${section.cols ?? 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+        className={`grid grid-cols-1 gap-6 ${section.cols ?? 'sm:grid-cols-2 lg:grid-cols-3'}`}
+      >
         {visible.map((c) => (
           <CellCard
             key={c.name}
@@ -200,7 +200,7 @@ const DownloadsTemplate: FC<DownloadsTemplateProps> = ({
   sections,
   panels,
   children,
-  main = true,
+  main = true
 }) => {
   const content = (
     <section className="py-20">
@@ -233,7 +233,8 @@ const DownloadsTemplate: FC<DownloadsTemplateProps> = ({
             return (
               <div
                 key={p.title}
-                className="border-base-300 bg-base-200/50 mt-12 rounded-2xl border p-6">
+                className="border-base-300 bg-base-200/50 mt-12 rounded-2xl border p-6"
+              >
                 <h2 className="text-base-content m-0 mb-2 flex items-center gap-2 text-lg leading-tight">
                   {PIcon && <PIcon className="text-primary h-5 w-5" />}
                   {p.title}
