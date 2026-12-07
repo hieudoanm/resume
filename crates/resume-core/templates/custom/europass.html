@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resume - {{ resume.personal.fullName }}</title>
+    <style>
+      @page {
+        margin: 0;
+        size: A4;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        color: #000;
+        line-height: 1.35;
+      }
+      header {
+        margin-bottom: 10pt;
+      }
+      h1 {
+        font-size: 18pt;
+        font-weight: 700;
+        margin: 0 0 4pt;
+      }
+      .job-title {
+        font-size: 10pt;
+        margin-bottom: 4pt;
+      }
+      .contact,
+      .websites {
+        font-size: 9pt;
+        color: #444;
+      }
+      .contact {
+        margin-bottom: 2pt;
+      }
+      .section-title {
+        font-size: 10pt;
+        font-weight: 700;
+        margin: 10pt 0 4pt;
+        padding: 2pt 0;
+        border-top: 1px solid #999;
+        border-bottom: 1px solid #999;
+      }
+      .section {
+        margin-bottom: 4pt;
+      }
+      .item {
+        margin-bottom: 7pt;
+      }
+      .field {
+        color: #444;
+        font-size: 9pt;
+      }
+      table.row {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1pt;
+      }
+      table.row td {
+        vertical-align: top;
+        padding: 0;
+      }
+      td.left {
+        font-weight: 700;
+      }
+      td.right {
+        text-align: right;
+        color: #333;
+        white-space: nowrap;
+      }
+      .sub {
+        font-size: 9.5pt;
+        color: #333;
+        margin-bottom: 1pt;
+      }
+      .sub strong {
+        color: #000;
+      }
+      .degree {
+        font-size: 9.5pt;
+        color: #333;
+      }
+      .tech {
+        font-size: 9pt;
+        color: #555;
+        margin-bottom: 1pt;
+      }
+      .skill-cat {
+        font-weight: 700;
+      }
+      .skill-row {
+        margin-bottom: 2pt;
+      }
+      .cred {
+        margin-bottom: 2pt;
+      }
+      .cred .date {
+        color: #444;
+      }
+      .lang {
+        display: inline;
+        margin-right: 16pt;
+      }
+      .lang .prof {
+        color: #444;
+      }
+      .two-col {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .two-col td {
+        vertical-align: top;
+        width: 50%;
+        padding-right: 12pt;
+      }
+      p {
+        margin: 1pt 0;
+      }
+      ul {
+        margin: 1pt 0 1pt 16pt;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>{{ resume.personal.fullName }}</h1>
+      <div class="job-title">{{ resume.personal.jobTitle }}</div>
+      <div class="contact">
+        {% if resume.contact.email %}{{ resume.contact.email }} &nbsp;•&nbsp; {%
+        endif %} {% if resume.contact.phone %}{{ resume.contact.phone }}
+        &nbsp;•&nbsp; {% endif %} {% if resume.contact.address %}{{
+        resume.contact.address }}{% endif %}
+      </div>
+      <div class="websites">
+        {% if resume.websites.website %}{{ resume.websites.website }}{% endif %}
+        {% if resume.websites.linkedin %} &nbsp;•&nbsp; {{
+        resume.websites.linkedin }}{% endif %} {% if resume.websites.github %}
+        &nbsp;•&nbsp; {{ resume.websites.github }}{% endif %}
+      </div>
+    </header>
+
+    {% if resume.experience %}
+    <div class="section">
+      <div class="section-title">Work experience</div>
+      {% for experience in resume.experience %}
+      <div class="item">
+        <table class="row">
+          <tr>
+            <td class="left">{{ experience.role }}</td>
+            <td class="right">
+              {{ experience.startDate }} – {{ experience.endDate }}
+            </td>
+          </tr>
+        </table>
+        <div class="sub">
+          <strong>{{ experience.company }}</strong>{% if experience.location %},
+          {{ experience.location }}{% endif %}
+        </div>
+        {% if experience.description %}
+        <p>{{ description(experience.description) }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %} {% if resume.education %}
+    <div class="section">
+      <div class="section-title">Education and training</div>
+      {% for education in resume.education %}
+      <div class="item">
+        <table class="row">
+          <tr>
+            <td class="left">{{ education.school }}</td>
+            <td class="right">
+              {{ education.startDate }} – {{ education.endDate }}
+            </td>
+          </tr>
+        </table>
+        <div class="degree">
+          {{ education.degree }}{% if education.field %} in {{ education.field
+          }}{% endif %}{% if education.gpa %} &nbsp;|&nbsp; GPA: {{
+          education.gpa }}{% endif %}
+        </div>
+        {% if education.description %}
+        <p>{{ description(education.description) }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %} {% if resume.projects %}
+    <div class="section">
+      <div class="section-title">Projects</div>
+      {% for project in resume.projects %}
+      <div class="item">
+        <table class="row">
+          <tr>
+            <td class="left">{{ project.name }}</td>
+            <td class="right">{{ project.organization }}</td>
+          </tr>
+        </table>
+        {% if project.technologies %}
+        <div class="tech">{{ project.technologies }}</div>
+        {% endif %}
+        <p>{{ description(project.description) }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %} {% if resume.summary %}
+    <div class="section">
+      <div class="section-title">Profile</div>
+      <p>{{ resume.summary }}</p>
+    </div>
+    {% endif %} {% if resume.skills %}
+    <div class="section">
+      <div class="section-title">Skills</div>
+      {% for skill in resume.skills %}
+      <div class="skill-row">
+        <span class="skill-cat">{{ skill.category }}:</span> {{ skill.items }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %} {% if resume.certifications or resume.languages %}
+    <table class="two-col">
+      <tr>
+        {% if resume.certifications %}
+        <td>
+          <div class="section-title">Certifications</div>
+          {% for certification in resume.certifications %}
+          <div class="cred">
+            <strong>{{ certification.name }}</strong>{% if certification.issuer
+            %}, {{ certification.issuer }}{% endif %}{% if certification.date %}
+            <span class="date">({{ certification.date }})</span>{% endif %}
+          </div>
+          {% endfor %}
+        </td>
+        {% endif %} {% if resume.languages %}
+        <td>
+          <div class="section-title">Languages</div>
+          <div>
+            {% for language in resume.languages %}
+            <span class="lang"
+              ><strong>{{ language.name }}</strong>{% if language.proficiency %}
+              <span class="prof">— {{ language.proficiency }}</span>{% endif
+              %}</span
+            >
+            {% endfor %}
+          </div>
+        </td>
+        {% endif %}
+      </tr>
+    </table>
+    {% endif %} {% if resume.interests %}
+    <div class="section">
+      <div class="section-title">Interests</div>
+      <p>{{ resume.interests }}</p>
+    </div>
+    {% endif %}
+  </body>
+</html>

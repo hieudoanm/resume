@@ -3,7 +3,7 @@ use minijinja::value::Serde;
 use minijinja::{Environment, Error, Value};
 use std::sync::OnceLock;
 
-use crate::description::format_description;
+use crate::description::{format_description, format_description_blocks};
 use crate::types::ResumeData;
 
 mod generated {
@@ -25,6 +25,14 @@ fn env() -> Result<&'static Environment<'static>, Error> {
         env.add_function("description", |value: Value| -> Result<String, Error> {
             Ok(format_description(value.as_str().unwrap_or_default()))
         });
+        env.add_function(
+            "description_blocks",
+            |value: Value| -> Result<String, Error> {
+                Ok(format_description_blocks(
+                    value.as_str().unwrap_or_default(),
+                ))
+            },
+        );
         for (name, source) in TEMPLATES {
             env.add_template(name, source)?;
         }
@@ -63,7 +71,27 @@ pub fn render_html(data: &ResumeData, template_name: &str) -> Result<String, Err
 fn render(env: &Environment<'_>, name: &str, data: &ResumeData) -> Result<String, Error> {
     let template = env.get_template(name)?;
     let ctx = minijinja::context! { resume => Value::from(Serde(data)) };
-    template.render(ctx)
+    Ok(adapt_for_wkhtmltopdf(&template.render(ctx)?))
+}
+
+/// Adapts rendered HTML for wkhtmltopdf's Qt WebKit, which predates HTML5:
+///
+/// - `<main>` loses *all* CSS (type- and class-selectors alike), so its
+///   padding silently vanishes — downgrade to `<div class="main">` and
+///   remap the `main` type selector to `.main`.
+/// - Templates pin `html, body { width: 210mm; height: 297mm }`. The fixed
+///   height forces a phantom extra page once real page margins shrink the
+///   content area, and the fixed width overflows it — text clips at the
+///   right edge. Drop both so the body fills the content box.
+fn adapt_for_wkhtmltopdf(html: &str) -> String {
+    html.replace("<main>", "<div class=\"main\">")
+        .replace("<main ", "<div ")
+        .replace("</main>", "</div>")
+        // `main {` -> `.main {`; `.main {` is untouched because the char
+        // before `main` there is `.`, not whitespace.
+        .replace(" main {", " .main {")
+        .replace(" width: 210mm", "")
+        .replace(" height: 297mm", "")
 }
 
 fn default_html(data: &ResumeData) -> String {

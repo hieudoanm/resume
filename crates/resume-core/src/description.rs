@@ -21,6 +21,43 @@ pub fn format_description(text: &str) -> String {
     compact(&lines).join("<br>")
 }
 
+/// Block-level variant of [`format_description`]: each line becomes a `<div>`
+/// so templates can hang-indent bullets — the `•` sits in its own column and
+/// wrapped text aligns vertically. Blank lines become `.db-gap` spacers.
+pub fn format_description_blocks(text: &str) -> String {
+    let lines: Vec<String> = text
+        .trim()
+        .split('\n')
+        .map(|line| {
+            let line = line.trim();
+            if line.is_empty() {
+                String::new()
+            } else if let Some(rest) = line.strip_prefix("- ").or_else(|| line.strip_prefix("* ")) {
+                format!("• {}", escape_html(rest.trim()))
+            } else {
+                escape_html(line)
+            }
+        })
+        .collect();
+
+    compact(&lines)
+        .iter()
+        .map(|line| {
+            if line.is_empty() {
+                r#"<div class="db-gap"></div>"#.to_string()
+            } else if let Some(rest) = line.strip_prefix('•') {
+                format!(
+                    r#"<div class="db"><span class="db-dot">•</span>{}</div>"#,
+                    rest.trim_start()
+                )
+            } else {
+                format!(r#"<div class="db db-plain">{}</div>"#, line)
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("")
+}
+
 /// Trims leading and trailing blank lines and collapses runs of blank lines
 /// into a single blank line.
 fn compact(lines: &[String]) -> Vec<&str> {
@@ -62,7 +99,7 @@ fn escape_html(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::format_description;
+    use super::{format_description, format_description_blocks};
 
     #[test]
     fn single_line_unchanged() {
@@ -98,5 +135,13 @@ mod tests {
     #[test]
     fn html_special_characters_are_escaped() {
         assert_eq!(format_description("R&D <team>"), "R&amp;D &lt;team&gt;");
+    }
+
+    #[test]
+    fn blocks_emit_dot_column_and_plain_lines() {
+        assert_eq!(
+            format_description_blocks("- one\nplain\n\n- two"),
+            r#"<div class="db"><span class="db-dot">•</span>one</div><div class="db db-plain">plain</div><div class="db-gap"></div><div class="db"><span class="db-dot">•</span>two</div>"#
+        );
     }
 }
