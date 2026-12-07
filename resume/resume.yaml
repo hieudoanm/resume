@@ -1,0 +1,169 @@
+personal:
+  fullName: Hieu Doan
+  jobTitle: Fullstack Software Engineer
+
+contact:
+  email: hieu.doan.professional@gmail.com
+  phone: +44 745 969 7476
+  address: Birmingham, United Kingdom
+
+websites:
+  website: https://hieudoanm.github.io
+  linkedin: https://linkedin.com/in/hieudoanm
+  github: https://github.com/hieudoanm
+
+summary: |
+  Fullstack software engineer with 10+ years of experience building and
+  modernising enterprise banking applications — React/GraphQL frontends,
+  Java/Spring Boot and Kafka backends — plus applied machine learning work
+  on property valuation and mortgage document intelligence. Currently
+  completing an MSc in Cognitive Neuroimaging & Data Science at the
+  University of Birmingham.
+
+experience:
+  - id: nab-engineer-lead
+    company: National Australia Bank (NAB)
+    role: Engineer Lead
+    location: Ho Chi Minh City, Vietnam
+    startDate: 2025-10
+    endDate: 2026-09
+    description: |
+      - Led and managed a 10-member cross-functional engineering team spanning Junior to Senior Software Engineers, Quality Engineers, DevOps Engineers, and Production Support, delivering solutions for personal home lending.
+      - Partnered with the Product Owner to understand business requirements, prioritise initiatives, and design end-user-focused solutions for bankers, lending assessors, and mortgage brokers.
+      - Architected and designed scalable, secure, and maintainable software solutions to support personal home lending workflows, balancing user needs, technical constraints, operational reliability, and enterprise banking standards.
+      - Oversaw production support activities, including incident investigation, root-cause analysis, troubleshooting, and cross-functional coordination to restore services and improve system reliability.
+      - Led AI initiatives for automated property valuation and mortgage document classification and information extraction, applying machine learning, natural language processing, and computer vision to streamline lending operations.
+
+  - id: nab-senior-analyst-engineer
+    company: National Australia Bank (NAB)
+    role: Senior Analyst Engineer (Fullstack)
+    location: Ho Chi Minh City, Vietnam
+    startDate: 2023-10
+    endDate: 2025-09
+    description: |
+      - Played a core engineering role in the Virtual Squad modernisation initiative, helping migrate Banker Tools from AngularJS to React to improve the maintainability and usability of internal banking applications.
+      - Contributed to full-stack development and integration for banking applications supporting personal home lending operations, collaborating with engineering teams and stakeholders to deliver business-focused functionality.
+      - Earned a Top 3 placement in an NAB hackathon with a generative AI application and reached the Top 8 finalists with a Feature Flags Manager solution, demonstrating innovation and rapid prototyping in an enterprise banking environment.
+
+  - id: nab-analyst-engineer
+    company: National Australia Bank (NAB)
+    role: Analyst Engineer (Fullstack)
+    location: Ho Chi Minh City, Vietnam
+    startDate: 2021-08
+    endDate: 2023-09
+    description: |
+      - Developed frontend applications using React and Apollo GraphQL for enterprise banking systems, building interactive user interfaces and integrating GraphQL APIs to support banking workflows.
+      - Implemented backend services and RESTful APIs using Java and Spring Boot, with Kafka for event-driven integration across enterprise banking systems.
+      - Contributed to the NAB Data Hub (NDH) initiative, supporting data migration from the HOD database to the central data platform and enabling data integration across banking systems.
+
+  - id: boostcommerce-software-engineer
+    company: BoostCommerce
+    role: Software Engineer (Fullstack)
+    location: Hanoi, Vietnam
+    startDate: 2019-03
+    endDate: 2021-03
+    description: |
+      - Built and optimised full-stack Shopify applications used by thousands of merchants worldwide, delivering customer-facing features and third-party integrations while improving application performance, scalability, and maintainability.
+
+  - id: admetrics-software-engineer
+    company: Admetrics
+    role: Software Engineer (Front-end)
+    location: Frankfurt am Main, Germany
+    startDate: 2017-02
+    endDate: 2019-01
+    description: |
+      - Developed interactive marketing analytics dashboards and data visualisations, transforming analytical outputs and statistical models into intuitive user interfaces for data-driven business decisions.
+
+  - id: witrafi-software-engineer
+    company: Witrafi
+    role: Software Engineer (Front-end)
+    location: Lahti, Finland
+    startDate: 2015-01
+    endDate: 2017-01
+    description: |
+      - Developed frontend features for a smart parking management system, collaborating with cross-border engineering teams to deliver reliable, customer-facing software.
+
+education:
+  - id: uob-msc-cognitive-neuroimaging
+    school: University of Birmingham, School of Psychology
+    degree: Master of Science
+    field: Cognitive Neuroimaging & Data Science
+    location: Birmingham, United Kingdom
+    startDate: 2026-09
+    endDate: 2027-09
+    description: |
+      - Upcoming programme (1 year). Details to be confirmed.
+
+  - id: rmit-bachelor-psychology
+    school: Royal Melbourne Institute of Technology (RMIT), School of Science, Engineering & Technology
+    degree: Bachelor of Psychology
+    field: Psychology
+    location: Ho Chi Minh City, Vietnam
+    startDate: 2022-10
+    endDate: 2025-09
+    gpa: 3.6/4
+    description: |
+      - Graduated with Distinction
+      - Research Project: Effects of Antidepressant and Antimuscarinic on Obstructive Sleep Apnea — A Meta-Analysis of Combination Treatment (systematic review and meta-analysis of combined pharmacological therapy)
+
+  - id: lab-bachelor-bit
+    school: LAB University of Applied Sciences, Lahti Campus
+    degree: Bachelor of Business Information Technology
+    field: Business Information Technology
+    location: Lahti, Finland
+    startDate: 2013-09
+    endDate: 2016-12
+    gpa: 4.36/5
+    description: |
+      - Graduated Top of Class
+      - Capstone Project: Application of CI/CD in Software Development (Continuous Integration and Continuous Delivery for Web Applications)
+
+projects:
+  - id: nab-house-pricing
+    name: House Pricing Prediction
+    organization: National Australia Bank (NAB)
+    description: Automated Property Valuation using Machine Learning.
+    technologies: Machine Learning
+
+  - id: nab-document-intelligence
+    name: Document Classification & Extraction
+    organization: National Australia Bank (NAB)
+    description: Streamlined Document Classification/Processing with Computer Vision and NLP.
+    technologies: Computer Vision, Natural Language Processing
+
+  - id: nab-mortgage-factory
+    name: Mortgage Factory Applications
+    organization: National Australia Bank (NAB)
+    description: Automate Home Loan Verification and Approval Process.
+    technologies: Machine Learning, Natural Language Processing
+
+skills:
+  - id: programming-languages
+    category: Programming Languages
+    items: TypeScript, Go, Java, Python
+  - id: web-development
+    category: Web Development
+    items: React / Next.js, Apollo GraphQL, tRPC, TailwindCSS
+  - id: devops
+    category: DevOps
+    items: Docker, GitHub Actions, AWS
+  - id: backend
+    category: Back-end
+    items: Spring Boot, Kafka, RESTful
+  - id: ai-data
+    category: AI & Data
+    items: Machine Learning, Natural Language Processing, Computer Vision
+
+certifications:
+  - id: aws-saa
+    name: AWS Certified Solutions Architect — Associate
+    issuer: Amazon Web Services (AWS)
+    date: '2021-09-11'
+
+languages:
+  - id: english
+    name: English
+    proficiency: Fluent
+  - id: vietnamese
+    name: Vietnamese
+    proficiency: Native

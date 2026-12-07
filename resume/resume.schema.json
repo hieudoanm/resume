@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hieudoanm/resume/resume/resume.schema.json",
+  "title": "Resume",
+  "description": "Resume data consumed by the `resume` CLI (`init`, `md`, `pdf`, `validate`, `serve`, `mcp`). Field names are camelCase; every field is optional at parse time — `resume validate` enforces the required fields listed below.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "personal": { "$ref": "#/$defs/Personal" },
+    "contact": { "$ref": "#/$defs/Contact" },
+    "websites": { "$ref": "#/$defs/Websites" },
+    "summary": {
+      "type": "string",
+      "description": "Professional summary; rendered as the 'Professional Summary' section. Multi-line text is preserved."
+    },
+    "experience": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Experience" },
+      "description": "Work history, newest first."
+    },
+    "education": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Education" },
+      "description": "Education history, newest first."
+    },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Project" }
+    },
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SkillGroup" }
+    },
+    "certifications": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Certification" }
+    },
+    "languages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Language" }
+    },
+    "interests": {
+      "type": "string",
+      "description": "Free-text interests/hobbies line."
+    },
+    "references": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Reference" }
+    }
+  },
+  "$defs": {
+    "Personal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        }
+      }
+    },
+    "Contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "phone": { "type": "string" },
+        "address": { "type": "string" }
+      }
+    },
+    "Websites": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "website": { "type": "string", "format": "uri" },
+        "linkedin": { "type": "string", "format": "uri" },
+        "github": { "type": "string", "format": "uri" }
+      }
+    },
+    "Experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["company", "role", "startDate"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable slug, e.g. \"nab-engineer-lead\"."
+        },
+        "company": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "role": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "location": { "type": "string" },
+        "startDate": {
+          "type": "string",
+          "description": "Required by `resume validate`. Convention: YYYY-MM (e.g. \"2025-10\"); \"Present\" for endDate when ongoing."
+        },
+        "endDate": { "type": "string" },
+        "description": {
+          "type": "string",
+          "description": "Bullet points, one per line (leading \"- \" optional; rendered as bullets)."
+        }
+      }
+    },
+    "Education": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["school", "degree"],
+      "properties": {
+        "id": { "type": "string" },
+        "school": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "degree": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "field": {
+          "type": "string",
+          "description": "Field of study, e.g. \"Computer Science\"."
+        },
+        "location": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "gpa": {
+          "type": "string",
+          "description": "Free-form, e.g. \"3.6/4\" or \"First Class\"."
+        },
+        "description": {
+          "type": "string",
+          "description": "Honours, research project, capstone — one per line."
+        },
+        "relevantSubjects": { "type": "string" },
+        "interests": { "type": "string" }
+      }
+    },
+    "Project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "organization": { "type": "string" },
+        "description": { "type": "string" },
+        "technologies": {
+          "type": "string",
+          "description": "Comma-separated stack, e.g. \"Go, React, PostgreSQL\"."
+        }
+      }
+    },
+    "SkillGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "items"],
+      "properties": {
+        "id": { "type": "string" },
+        "category": {
+          "type": "string",
+          "description": "Required by `resume validate`. E.g. \"Programming Languages\"."
+        },
+        "items": {
+          "type": "string",
+          "description": "Required by `resume validate`. Comma-separated skills."
+        }
+      }
+    },
+    "Certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "issuer": { "type": "string" },
+        "date": {
+          "type": "string",
+          "description": "ISO date, e.g. \"2021-09-11\"."
+        }
+      }
+    },
+    "Language": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "proficiency": {
+          "type": "string",
+          "description": "E.g. \"Native\", \"Fluent\", \"B2\"."
+        }
+      }
+    },
+    "Reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "title", "organization", "email"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "title": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "organization": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        },
+        "email": {
+          "type": "string",
+          "description": "Required by `resume validate`."
+        }
+      }
+    }
+  }
+}
