@@ -527,7 +527,7 @@ dependencies = [
 
 [[package]]
 name = "resume-cli"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -541,7 +541,7 @@ dependencies = [
 
 [[package]]
 name = "resume-core"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "minijinja",
  "serde",
