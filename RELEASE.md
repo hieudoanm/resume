@@ -9,11 +9,14 @@ print-ready templates) and PDF via `wkhtmltopdf`. It also serves an HTTP API
 
 ## Download
 
-| Platform            | Asset                               |
-| ------------------- | ----------------------------------- |
-| Linux x86_64        | `resume-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `resume-aarch64-apple-darwin`       |
-| Windows x86_64      | `resume-x86_64-pc-windows-msvc.exe` |
+| Platform            | Asset                                    |
+| ------------------- | ---------------------------------------- |
+| Linux x86_64        | `cli-resume-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-resume-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-resume-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-resume-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-resume-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-resume-aarch64-pc-windows-msvc.exe` |
 
 Or install from source:
 
