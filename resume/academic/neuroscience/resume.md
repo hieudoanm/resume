@@ -92,31 +92,31 @@
 
 ## Projects
 
-### Ploras at Personal Research Project
+### Universal Brain Extensions — EEG at Personal Research Project
 
-- **Technologies:** Python, scikit-learn, NumPy, Neuroimaging, OpenNeuro, Next.js
+- **Technologies:** Python, PyTorch, EEG, Hugging Face, NumPy
 
-- Open-source research platform for predicting stroke recovery trajectories from lesion characteristics, inspired by the UCL PLORAS project
-- Python pipelines over open stroke cohorts (OpenNeuro ds004884, ds004889): lesion-mask geometry and MNI/AAL3 atlas features → scikit-learn outcome models (severity regression + subtype classification)
-- Publication corpus + Crossref citation graph; Next.js landing site
-- github.com/hieudoanm/ploras
+- Extensible platform for EEG research workflows — import, validate, preprocess, foundation-model inference, analysis and reporting — built on Meta's Universal Brain Model
+- EEG-focused pipelines: channel-level validation, artifact handling, epoching and neural-decoding evaluation harnesses over public EEG corpora
+- github.com/hieudoanm/universal.brain.extensions
 
 ### OPM-MEG Sensor Arrays at Personal Research Project
 
-- **Technologies:** Python, NumPy, MNE-style modelling, Next.js, Tauri
+- **Technologies:** Python, NumPy, MEG, Beamforming, Next.js, Tauri
 
-- Forward/inverse modelling toolkit for OPM-MEG sensor array simulation — Python port of a published magnetoencephalography study
-- Simulates synthetic ECD sources, sensor noise and beamformer resolution; parity-tested against the paper's MATLAB tables
+- Forward/inverse modelling toolkit for OPM-MEG (optically pumped magnetometer) sensor array simulation — Python port of a published MEG study
+- Simulates synthetic ECD sources, sensor noise and beamformer resolution over MEG sensor geometries; parity-tested against the paper's MATLAB tables
 - Next.js + Tauri desktop app with live parameter studies; reproducible seeded pipelines
 - github.com/hieudoanm/opm.meg.sensor.arrays
 
-### Universal Brain Extensions at Personal Research Project
+### Ploras at Personal Research Project
 
-- **Technologies:** Python, PyTorch, EEG/MEG/fMRI, Hugging Face, Next.js
+- **Technologies:** Python, scikit-learn, NumPy, MRI, Neuroimaging, OpenNeuro, Next.js
 
-- Extensible platform bringing the full neurophysiology workflow — import, validate, preprocess, foundation-model inference, analysis, reporting — onto Meta's Universal Brain Model (EEG, MEG, iEEG, fMRI, fNIRS)
-- Six packages: shared data contracts, preprocessing pipelines, model inference, evaluation harness, reporting
-- github.com/hieudoanm/universal.brain.extensions
+- Open-source research platform for predicting stroke recovery trajectories from MRI lesion characteristics, inspired by the UCL PLORAS project
+- Python pipelines over open stroke cohorts (OpenNeuro ds004884, ds004889): lesion-mask geometry and MNI/AAL3 atlas features extracted from structural MRI → scikit-learn outcome models (severity regression + subtype classification)
+- Publication corpus + Crossref citation graph; Next.js landing site
+- github.com/hieudoanm/ploras
 
 ## Skills
 

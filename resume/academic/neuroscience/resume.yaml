@@ -117,35 +117,34 @@ experience:
       - Developed frontend features for a smart parking management system, collaborating with cross-border engineering teams to deliver reliable, customer-facing software.
 
 projects:
-  - id: ploras
-    name: Ploras
+  - id: universal-brain-extensions-eeg
+    name: Universal Brain Extensions — EEG
     organization: Personal Research Project
     description: |
-      - Open-source research platform for predicting stroke recovery trajectories from lesion characteristics, inspired by the UCL PLORAS project
-      - Python pipelines over open stroke cohorts (OpenNeuro ds004884, ds004889): lesion-mask geometry and MNI/AAL3 atlas features → scikit-learn outcome models (severity regression + subtype classification)
-      - Publication corpus + Crossref citation graph; Next.js landing site
-      - github.com/hieudoanm/ploras
-    technologies: Python, scikit-learn, NumPy, Neuroimaging, OpenNeuro, Next.js
+      - Extensible platform for EEG research workflows — import, validate, preprocess, foundation-model inference, analysis and reporting — built on Meta's Universal Brain Model
+      - EEG-focused pipelines: channel-level validation, artifact handling, epoching and neural-decoding evaluation harnesses over public EEG corpora
+      - github.com/hieudoanm/universal.brain.extensions
+    technologies: Python, PyTorch, EEG, Hugging Face, NumPy
 
   - id: opm-meg-sensor-arrays
     name: OPM-MEG Sensor Arrays
     organization: Personal Research Project
     description: |
-      - Forward/inverse modelling toolkit for OPM-MEG sensor array simulation — Python port of a published magnetoencephalography study
-      - Simulates synthetic ECD sources, sensor noise and beamformer resolution; parity-tested against the paper's MATLAB tables
+      - Forward/inverse modelling toolkit for OPM-MEG (optically pumped magnetometer) sensor array simulation — Python port of a published MEG study
+      - Simulates synthetic ECD sources, sensor noise and beamformer resolution over MEG sensor geometries; parity-tested against the paper's MATLAB tables
       - Next.js + Tauri desktop app with live parameter studies; reproducible seeded pipelines
       - github.com/hieudoanm/opm.meg.sensor.arrays
-    technologies: Python, NumPy, MNE-style modelling, Next.js, Tauri
+    technologies: Python, NumPy, MEG, Beamforming, Next.js, Tauri
 
-  - id: universal-brain-extensions
-    name: Universal Brain Extensions
+  - id: ploras
+    name: Ploras
     organization: Personal Research Project
     description: |
-      - Extensible platform bringing the full neurophysiology workflow — import, validate, preprocess, foundation-model inference, analysis, reporting — onto Meta's Universal Brain Model (EEG, MEG, iEEG, fMRI, fNIRS)
-      - Six packages: shared data contracts, preprocessing pipelines, model inference, evaluation harness, reporting
-      - github.com/hieudoanm/universal.brain.extensions
-    technologies: Python, PyTorch, EEG/MEG/fMRI, Hugging Face, Next.js
-
+      - Open-source research platform for predicting stroke recovery trajectories from MRI lesion characteristics, inspired by the UCL PLORAS project
+      - Python pipelines over open stroke cohorts (OpenNeuro ds004884, ds004889): lesion-mask geometry and MNI/AAL3 atlas features extracted from structural MRI → scikit-learn outcome models (severity regression + subtype classification)
+      - Publication corpus + Crossref citation graph; Next.js landing site
+      - github.com/hieudoanm/ploras
+    technologies: Python, scikit-learn, NumPy, MRI, Neuroimaging, OpenNeuro, Next.js
 skills:
   - id: research-methods
     category: Research Methods
