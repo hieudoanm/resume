@@ -10,16 +10,41 @@ pub fn to_markdown(data: &ResumeData) -> String {
     let mut buf = String::new();
 
     write_personal(&mut buf, &data.personal, &data.contact, &data.websites);
-    write_summary(&mut buf, &data.summary);
-    write_experience(&mut buf, &data.experience);
-    write_education(&mut buf, &data.education);
-    write_projects(&mut buf, &data.projects);
-    write_skills(&mut buf, &data.skills);
-    write_certifications(&mut buf, &data.certifications);
-    write_languages(&mut buf, &data.languages);
-    write_interests(&mut buf, &data.interests);
+
+    if data.section_order.is_empty() {
+        write_sections_default(&mut buf, data);
+    } else {
+        for name in &data.section_order {
+            write_named_section(&mut buf, data, name);
+        }
+    }
 
     buf
+}
+
+fn write_sections_default(buf: &mut String, data: &ResumeData) {
+    write_summary(buf, &data.summary);
+    write_experience(buf, &data.experience);
+    write_education(buf, &data.education);
+    write_projects(buf, &data.projects);
+    write_skills(buf, &data.skills);
+    write_certifications(buf, &data.certifications);
+    write_languages(buf, &data.languages);
+    write_interests(buf, &data.interests);
+}
+
+fn write_named_section(buf: &mut String, data: &ResumeData, name: &str) {
+    match name {
+        "summary" => write_summary(buf, &data.summary),
+        "experience" => write_experience(buf, &data.experience),
+        "education" => write_education(buf, &data.education),
+        "projects" => write_projects(buf, &data.projects),
+        "skills" => write_skills(buf, &data.skills),
+        "certifications" => write_certifications(buf, &data.certifications),
+        "languages" => write_languages(buf, &data.languages),
+        "interests" => write_interests(buf, &data.interests),
+        _ => {}
+    }
 }
 
 /// Writes an ATX heading followed by a blank line so block content that

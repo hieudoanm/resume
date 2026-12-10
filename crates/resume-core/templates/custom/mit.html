@@ -224,9 +224,10 @@
         </tr>
       </table>
 
-      {% if resume.education %}
+      {% macro sec_education(r) %}
+
       <table class="sec">
-        {% for education in resume.education %}
+        {% for education in r.education %}
         <tr class="item">
           <td class="label">{% if loop.first %}Education{% endif %}</td>
           <td>
@@ -255,9 +256,10 @@
         </tr>
         {% endfor %}
       </table>
-      {% endif %} {% if resume.experience %}
+      {% endmacro %} {% macro sec_experience(r) %}
+
       <table class="sec first-gap">
-        {% for experience in resume.experience %}
+        {% for experience in r.experience %}
         <tr class="item">
           <td class="label">{% if loop.first %}Experience{% endif %}</td>
           <td>
@@ -282,9 +284,10 @@
         </tr>
         {% endfor %}
       </table>
-      {% endif %} {% if resume.projects %}
+      {% endmacro %} {% macro sec_projects(r) %}
+
       <table class="sec first-gap">
-        {% for project in resume.projects %}
+        {% for project in r.projects %}
         <tr class="item">
           <td class="label">{% if loop.first %}Projects{% endif %}</td>
           <td>
@@ -306,10 +309,10 @@
         </tr>
         {% endfor %}
       </table>
-      {% endif %} {# Optional sections: render only if present in the data #} {%
-      if resume.awards %}
+      {% endmacro %} {% macro sec_awards(r) %}
+
       <table class="sec first-gap">
-        {% for award in resume.awards %}
+        {% for award in r.awards %}
         <tr class="item">
           <td class="label">{% if loop.first %}Awards{% endif %}</td>
           <td>
@@ -326,43 +329,45 @@
         </tr>
         {% endfor %}
       </table>
-      {% endif %} {% if resume.publications %}
+      {% endmacro %} {% macro sec_publications(r) %}
+
       <table class="sec first-gap">
-        {% for publication in resume.publications %}
+        {% for publication in r.publications %}
         <tr class="item">
           <td class="label">{% if loop.first %}Publications{% endif %}</td>
           <td><div class="cite">{{ publication.citation }}</div></td>
         </tr>
         {% endfor %}
       </table>
-      {% endif %} {% if resume.presentations %}
+      {% endmacro %} {% macro sec_presentations(r) %}
+
       <table class="sec first-gap">
-        {% for presentation in resume.presentations %}
+        {% for presentation in r.presentations %}
         <tr class="item">
           <td class="label">{% if loop.first %}Presentations{% endif %}</td>
           <td><div class="cite">{{ presentation.citation }}</div></td>
         </tr>
         {% endfor %}
       </table>
-      {% endif %} {% if resume.skills or resume.languages or
-      resume.certifications %}
+      {% endmacro %} {% macro sec_skills(r) %}
+
       <table class="sec first-gap">
         <tr>
           <td class="label">Skills</td>
           <td>
-            {% for skill in resume.skills %}
+            {% for skill in r.skills %}
             <div class="skill-line">
               <strong>{{ skill.category }}:</strong> {{ skill.items }}
             </div>
-            {% endfor %} {% if resume.languages %}
+            {% endfor %} {% if r.languages %}
             <div class="skill-line">
-              <strong>Language:</strong> {% for language in resume.languages
-              %}{{ language.name }}{% if language.proficiency %} ({{
+              <strong>Language:</strong> {% for language in r.languages %}{{
+              language.name }}{% if language.proficiency %} ({{
               language.proficiency }}){% endif %}{% if not loop.last %}, {%
               endif %}{% endfor %}
             </div>
-            {% endif %} {% if resume.certifications %}{% for certification in
-            resume.certifications %}
+            {% endif %} {% if r.certifications %}{% for certification in
+            r.certifications %}
             <div class="skill-line">
               <strong>Certification:</strong> {{ certification.name }}{% if
               certification.issuer %}, {{ certification.issuer }}{% endif %}{%
@@ -372,16 +377,18 @@
           </td>
         </tr>
       </table>
-      {% endif %} {% if resume.interests %}
+      {% endmacro %} {% macro sec_interests(r) %}
+
       <table class="sec first-gap">
         <tr class="item">
           <td class="label">Interests</td>
-          <td><p>{{ resume.interests }}</p></td>
+          <td><p>{{ r.interests }}</p></td>
         </tr>
       </table>
-      {% endif %} {% if resume.references %}
+      {% endmacro %} {% macro sec_references(r) %}
+
       <table class="sec first-gap">
-        {% for reference in resume.references %}
+        {% for reference in r.references %}
         <tr class="item">
           <td class="label">{% if loop.first %}References{% endif %}</td>
           <td>
@@ -390,7 +397,21 @@
         </tr>
         {% endfor %}
       </table>
-      {% endif %}
+      {% endmacro %} {# Section order: `sectionOrder` in resume.yaml wins;
+      default is the template's fixed order. certifications/languages render
+      inside the skills block, so their order names are no-ops here. #} {% set
+      order = resume.sectionOrder | default([]) %} {% if order | length > 0 %}
+      {% for s in order %} {% if s == "education" %}{{ sec_education(resume) }}
+      {% elif s == "experience" %}{{ sec_experience(resume) }} {% elif s ==
+      "projects" %}{{ sec_projects(resume) }} {% elif s == "skills" %}{{
+      sec_skills(resume) }} {% elif s == "interests" %}{{ sec_interests(resume)
+      }} {% endif %} {% endfor %} {{ sec_awards(resume) }}{{
+      sec_publications(resume) }}{{ sec_presentations(resume) }}{{
+      sec_references(resume) }} {% else %} {{ sec_education(resume) }}{{
+      sec_experience(resume) }}{{ sec_projects(resume) }}{{ sec_awards(resume)
+      }}{{ sec_publications(resume) }}{{ sec_presentations(resume) }}{{
+      sec_skills(resume) }}{{ sec_interests(resume) }}{{ sec_references(resume)
+      }} {% endif %}
     </div>
   </body>
 </html>

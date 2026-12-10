@@ -1,0 +1,165 @@
+personal:
+  fullName: Hieu Doan
+  jobTitle: Data Scientist
+
+contact:
+  email: hieu.doan.professional@gmail.com
+  phone: +44 745 969 7476
+  address: Birmingham, United Kingdom
+
+websites:
+  website: https://hieudoanm.github.io
+  linkedin: https://linkedin.com/in/hieudoanm
+  github: https://github.com/hieudoanm
+
+sectionOrder:
+  - experience
+  - projects
+  - skills
+  - education
+  - certifications
+
+experience:
+  - id: nab-engineer-lead
+    company: National Australia Bank (NAB)
+    role: Engineer Lead
+    location: Ho Chi Minh City, Vietnam
+    startDate: Oct 2025
+    endDate: Sep 2026
+    description: |
+      - Led a 10-member cross-functional engineering team (Junior to Senior Software Engineers, Quality Engineers, DevOps Engineers, Production Support) delivering solutions for personal home lending.
+      - Led AI initiatives for automated property valuation and mortgage document classification/extraction, applying machine learning, NLP, and computer vision to streamline lending operations.
+      - Partnered with the Product Owner to understand business requirements, prioritise initiatives, and design end-user-focused solutions for bankers, lending assessors, and mortgage brokers.
+      - Architected scalable, secure, and maintainable software solutions for home lending workflows, balancing user needs, technical constraints, operational reliability, and enterprise banking standards.
+      - Oversaw production support: incident investigation, root-cause analysis, troubleshooting, and cross-functional coordination to restore services and improve system reliability.
+
+  - id: nab-senior-analyst-engineer
+    company: National Australia Bank (NAB)
+    role: Senior Analyst Engineer (Fullstack)
+    location: Ho Chi Minh City, Vietnam
+    startDate: Oct 2023
+    endDate: Sep 2025
+    description: |
+      - Earned Top 3 placement in an NAB hackathon with a generative AI application and reached Top 8 finalists with a Feature Flags Manager, demonstrating innovation and rapid prototyping in an enterprise banking environment.
+      - Contributed to full-stack development and integration for banking applications supporting personal home lending operations, collaborating with engineering teams and stakeholders to deliver business-focused functionality.
+      - Core engineering role in the Virtual Squad modernisation initiative, migrating Banker Tools from AngularJS to React to improve maintainability and usability of internal banking applications.
+
+  - id: nab-analyst-engineer
+    company: National Australia Bank (NAB)
+    role: Analyst Engineer (Fullstack)
+    location: Ho Chi Minh City, Vietnam
+    startDate: Aug 2021
+    endDate: Sep 2023
+    description: |
+      - Contributed to the NAB Data Hub (NDH) initiative, supporting data migration from the HOD database to the central data platform and enabling data integration across banking systems.
+      - Developed frontend applications using React and Apollo GraphQL for enterprise banking systems, building interactive user interfaces and integrating GraphQL APIs to support banking workflows.
+      - Implemented backend services and RESTful APIs using Java and Spring Boot, with Kafka for event-driven integration across enterprise banking systems.
+
+  - id: boostcommerce-software-engineer
+    company: BoostCommerce
+    role: Software Engineer (Fullstack)
+    location: Hanoi, Vietnam
+    startDate: Mar 2019
+    endDate: Mar 2021
+    description: |
+      - Built and optimised full-stack Shopify applications used by thousands of merchants worldwide, delivering customer-facing features and third-party integrations while improving performance, scalability, and maintainability.
+
+  - id: admetrics-software-engineer
+    company: Admetrics
+    role: Software Engineer (Front-end)
+    location: Frankfurt am Main, Germany
+    startDate: Feb 2017
+    endDate: Jan 2019
+    description: |
+      - Developed interactive marketing analytics dashboards and data visualisations, transforming analytical outputs and statistical models into intuitive user interfaces for data-driven business decisions.
+
+  - id: witrafi-software-engineer
+    company: Witrafi
+    role: Software Engineer (Front-end)
+    location: Lahti, Finland
+    startDate: Jan 2015
+    endDate: Jan 2017
+    description: |
+      - Developed frontend features for a smart parking management system, collaborating with cross-border engineering teams to deliver reliable, customer-facing software.
+
+projects:
+  - id: mars-lab
+    name: Mars Lab
+    organization: Personal Project (part of Mars)
+    description: |
+      - CSV → trained ONNX model studio: 83 machine-learning algorithms behind a Rust execution engine and multi-language notebook UI
+      - Trains, evaluates and exports models entirely locally; datasets stay on disk — no cloud dependency
+      - github.com/hieudoanm/mars
+    technologies: Rust, scikit-learn-style pipelines, ONNX, React, Tauri
+
+  - id: soccers
+    name: soccers
+    organization: Personal Project
+    description: |
+      - Historical football/soccer data platform: imports public datasets (football-data.co.uk, StatsBomb) into a Prisma/SQLite warehouse with a typed query layer
+      - Next.js landing with a tournaments browser and fantasy squad builder; reproducible ETL scripts
+      - github.com/hieudoanm/soccers
+    technologies: TypeScript, Prisma, SQLite, Next.js, ETL
+
+  - id: tablebase
+    name: tablebase
+    organization: Personal Project
+    description: |
+      - CSV/SQLite data toolkit: schema sniffing, profiling, SQL queries, import/export and DBML generation — one Rust CLI plus editor extensions
+      - Powers data-cleaning workflows across CSV and SQLite with a shared core library
+      - github.com/hieudoanm/tablebase
+    technologies: Rust, SQLite, TypeScript, React
+
+skills:
+  - id: languages
+    category: Languages
+    items: Python, SQL, TypeScript, Rust, Java
+  - id: data-science
+    category: Data Science
+    items: Machine Learning, Statistical Modelling, NLP, Computer Vision, Feature Engineering, A/B Testing
+  - id: data-stack
+    category: Data Stack
+    items: pandas, NumPy, scikit-learn, SQL, SQLite, Prisma, ONNX, Jupyter
+  - id: visualisation-mlops
+    category: Visualisation & MLOps
+    items: Data Visualisation, React/Next.js Dashboards, Model Export (ONNX), CI/CD, Docker, AWS
+
+education:
+  - id: uob-msc-cognitive-neuroimaging
+    school: University of Birmingham, School of Psychology
+    degree: Master of Science
+    field: Cognitive Neuroimaging & Data Science
+    location: Birmingham, United Kingdom
+    startDate: Sep 2026
+    endDate: Sep 2027
+    description: |
+      - Upcoming programme (1 year). Details to be confirmed.
+      - Relevant subjects: neuroimaging, cognitive neuroscience, data science, statistical modelling
+
+  - id: rmit-bachelor-psychology
+    school: Royal Melbourne Institute of Technology (RMIT), School of Science, Engineering & Technology
+    degree: Bachelor of Psychology
+    location: Ho Chi Minh City, Vietnam
+    startDate: Oct 2022
+    endDate: Sep 2025
+    gpa: 3.6/4
+    description: |
+      - Graduated with Distinction
+      - Research Project: Effects of Antidepressant and Antimuscarinic on Obstructive Sleep Apnea — A Meta-Analysis of Combination Treatment (systematic review and meta-analysis of combined pharmacological therapy)
+
+  - id: lab-bachelor-bit
+    school: LAB University of Applied Sciences, Lahti Campus
+    degree: Bachelor of Business Information Technology
+    location: Lahti, Finland
+    startDate: Sep 2013
+    endDate: Dec 2016
+    gpa: 4.36/5
+    description: |
+      - Graduated Top of Class
+      - Capstone Project: Application of CI/CD in Software Development (Continuous Integration and Continuous Delivery for Web Applications)
+
+certifications:
+  - id: aws-saa
+    name: AWS Certified Solutions Architect — Associate
+    issuer: AWS
+    date: Sep 2021

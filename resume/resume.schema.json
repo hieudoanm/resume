@@ -46,6 +46,23 @@
     "references": {
       "type": "array",
       "items": { "$ref": "#/$defs/Reference" }
+    },
+    "sectionOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "summary",
+          "experience",
+          "education",
+          "projects",
+          "skills",
+          "certifications",
+          "languages",
+          "interests"
+        ]
+      },
+      "description": "Optional ordering of body sections for Markdown output; empty/missing = default order. HTML templates keep their own fixed order."
     }
   },
   "$defs": {

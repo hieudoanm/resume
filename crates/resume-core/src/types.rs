@@ -15,6 +15,10 @@ pub struct ResumeData {
     pub languages: Vec<Language>,
     pub interests: String,
     pub references: Vec<Reference>,
+    /// Optional ordering of body sections for Markdown output, e.g.
+    /// `["education", "experience", ...]`. Empty = default order.
+    /// HTML templates have their own fixed order.
+    pub section_order: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
