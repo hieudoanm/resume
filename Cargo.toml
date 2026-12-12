@@ -15,5 +15,5 @@ minijinja = { version = "=3.1.0", features = ["json", "serde"] }
 clap = { version = "=4.6.10", features = ["derive"] }
 anyhow = "=1.0.105"
 axum = "=0.8.9"
-tokio = { version = "=1.54.1", features = ["full"] }
+tokio = { version = "=1.54.2", features = ["full"] }
 wasm-bindgen = "=0.2.130"
