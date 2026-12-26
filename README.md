@@ -12,9 +12,17 @@ plus a static Next.js site — landing page at `/`, browser resume editor at
 
 **Live demo:** <https://hieudoanm.github.io/open.cv/>
 
+## Screenshots
+
+|                                                                                                  |                                                                            |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| ![Browser resume editor — YAML in, live preview out](packages/landing/screenshots/01-editor.png) | ![Terminal demo — YAML to Markdown/HTML/PDF](assets/demo/png/terminal.png) |
+| ![Landing](packages/landing/screenshots/00-home.png)                                             |                                                                            |
+
 ## Table of Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Get Started](#get-started)
 - [CLI reference](#cli-reference)
 - [Repository layout](#repository-layout)
